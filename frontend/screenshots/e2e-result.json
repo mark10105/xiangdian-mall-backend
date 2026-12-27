@@ -1,0 +1,168 @@
+{
+  "steps": [
+    {
+      "step": "截图 01-login.png",
+      "detail": "http://localhost:5173/#/login",
+      "time": "2026-12-21T09:12:47.608Z"
+    },
+    {
+      "step": "登录成功",
+      "detail": "张\n张伟",
+      "time": "2026-12-21T09:12:47.771Z"
+    },
+    {
+      "step": "截图 02-home.png",
+      "detail": "http://localhost:5173/#/",
+      "time": "2026-12-21T09:12:51.169Z"
+    },
+    {
+      "step": "截图 02-home-full.png",
+      "detail": "http://localhost:5173/#/",
+      "time": "2026-12-21T09:12:51.724Z"
+    },
+    {
+      "step": "截图 03-products.png",
+      "detail": "http://localhost:5173/#/products",
+      "time": "2026-12-21T09:12:52.170Z"
+    },
+    {
+      "step": "商品列表渲染",
+      "detail": "5 张卡片",
+      "time": "2026-12-21T09:12:52.172Z"
+    },
+    {
+      "step": "截图 04-product-detail.png",
+      "detail": "http://localhost:5173/#/product/1",
+      "time": "2026-12-21T09:12:52.675Z"
+    },
+    {
+      "step": "进入商品详情",
+      "detail": "无线蓝牙耳机 Pro",
+      "time": "2026-12-21T09:12:52.677Z"
+    },
+    {
+      "step": "加入购物车",
+      "detail": "已加入购物车",
+      "time": "2026-12-21T09:12:52.734Z"
+    },
+    {
+      "step": "截图 05-cart.png",
+      "detail": "http://localhost:5173/#/cart",
+      "time": "2026-12-21T09:12:56.132Z"
+    },
+    {
+      "step": "购物车",
+      "detail": "5 件",
+      "time": "2026-12-21T09:12:56.134Z"
+    },
+    {
+      "step": "截图 06-checkout.png",
+      "detail": "http://localhost:5173/#/checkout",
+      "time": "2026-12-21T09:12:56.995Z"
+    },
+    {
+      "step": "截图 06-checkout-full.png",
+      "detail": "http://localhost:5173/#/checkout",
+      "time": "2026-12-21T09:12:57.346Z"
+    },
+    {
+      "step": "结算页金额",
+      "detail": "¥1,145.00",
+      "time": "2026-12-21T09:12:57.348Z"
+    },
+    {
+      "step": "截图 07-order-success.png",
+      "detail": "http://localhost:5173/#/checkout",
+      "time": "2026-12-21T09:12:57.809Z"
+    },
+    {
+      "step": "下单成功",
+      "detail": "订单号 XD202612211712578672 · 下单时间 2026-12-21 17:12",
+      "time": "2026-12-21T09:12:57.812Z"
+    },
+    {
+      "step": "截图 08-pay-modal.png",
+      "detail": "http://localhost:5173/#/checkout",
+      "time": "2026-12-21T09:12:58.251Z"
+    },
+    {
+      "step": "截图 09-order-detail.png",
+      "detail": "http://localhost:5173/#/order/XD202612211712578672",
+      "time": "2026-12-21T09:13:01.765Z"
+    },
+    {
+      "step": "支付成功，订单详情",
+      "detail": "http://localhost:5173/#/order/XD202612211712578672",
+      "time": "2026-12-21T09:13:01.765Z"
+    },
+    {
+      "step": "截图 10-orders.png",
+      "detail": "http://localhost:5173/#/orders",
+      "time": "2026-12-21T09:13:02.184Z"
+    },
+    {
+      "step": "订单列表",
+      "detail": "3 笔",
+      "time": "2026-12-21T09:13:02.185Z"
+    },
+    {
+      "step": "截图 11-coupons.png",
+      "detail": "http://localhost:5173/#/coupons",
+      "time": "2026-12-21T09:13:02.561Z"
+    },
+    {
+      "step": "截图 12-my-coupons.png",
+      "detail": "http://localhost:5173/#/coupons?tab=mine",
+      "time": "2026-12-21T09:13:03.444Z"
+    },
+    {
+      "step": "优惠券页",
+      "detail": "2 张",
+      "time": "2026-12-21T09:13:03.446Z"
+    },
+    {
+      "step": "截图 13-profile.png",
+      "detail": "http://localhost:5173/#/profile",
+      "time": "2026-12-21T09:13:04.718Z"
+    },
+    {
+      "step": "个人中心",
+      "detail": "个人中心",
+      "time": "2026-12-21T09:13:04.720Z"
+    },
+    {
+      "step": "截图 14-dashboard.png",
+      "detail": "http://localhost:5173/#/dashboard",
+      "time": "2026-12-21T09:13:05.996Z"
+    },
+    {
+      "step": "运营看板",
+      "detail": "订单总数\n7笔\n全站演示订单\n成交总额\n¥2876.70\n按订单实付金额汇总\n客单价\n¥410.96\n成交总额 ÷ 订单数\n订单完成率\n14.3%\n已完成 1 / 7",
+      "time": "2026-12-21T09:13:05.998Z"
+    },
+    {
+      "step": "截图 15-register.png",
+      "detail": "http://localhost:5173/#/register",
+      "time": "2026-12-21T09:13:06.450Z"
+    },
+    {
+      "step": "注册并自动登录",
+      "detail": "qa386015",
+      "time": "2026-12-21T09:13:06.514Z"
+    },
+    {
+      "step": "截图 16-login-disabled.png",
+      "detail": "http://localhost:5173/#/login",
+      "time": "2026-12-21T09:13:09.988Z"
+    },
+    {
+      "step": "禁用账号提示",
+      "detail": "账号已被禁用",
+      "time": "2026-12-21T09:13:09.990Z"
+    }
+  ],
+  "errors": [],
+  "apiErrors": [],
+  "startedAt": "2026-12-21T09:12:46.762Z",
+  "finishedAt": "2026-12-21T09:13:09.990Z"
+}

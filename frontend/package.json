@@ -1,0 +1,13 @@
+{
+  "name": "xiangdian-mall-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "饷店电商系统前端（原生 HTML/CSS/ES Module + Node 静态代理），软件体系结构实验九",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

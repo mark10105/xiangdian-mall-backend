@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7f1e6"/>
+      <stop offset="1" stop-color="#eee3d2"/>
+    </linearGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1f5d4c"/>
+      <stop offset="1" stop-color="#2f7d63"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <circle cx="640" cy="150" r="210" fill="#d9542b" opacity="0.07"/>
+  <circle cx="140" cy="680" r="240" fill="#1f5d4c" opacity="0.07"/>
+  <g fill="none" stroke="url(#line)" stroke-width="14" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M250 330 400 250l150 80-150 80-150-80Z"/>
+    <path d="M250 330v170l150 80 150-80V330"/>
+    <path d="M400 410v170"/>
+  </g>
+  <text x="400" y="650" text-anchor="middle" font-family="Songti SC, STSong, SimSun, serif" font-size="54" fill="#1f5d4c" letter-spacing="8">饷店好物</text>
+  <text x="400" y="700" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#8a8074" letter-spacing="6">XIANGDIAN SELECT</text>
+</svg>
