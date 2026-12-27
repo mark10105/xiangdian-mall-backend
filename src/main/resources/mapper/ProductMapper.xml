@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xiangdian.mall.mapper.ProductMapper">
+
+    <!-- 扣库存：把「判断」写进 where，用一条 update 保证并发安全 -->
+    <update id="decreaseStock">
+        update t_product
+        set stock = stock - #{quantity},
+            sales = sales + #{quantity}
+        where id = #{id}
+          and stock &gt;= #{quantity}
+    </update>
+
+    <update id="increaseStock">
+        update t_product
+        set stock = stock + #{quantity},
+            sales = greatest(sales - #{quantity}, 0)
+        where id = #{id}
+    </update>
+
+    <select id="selectHotProducts" resultType="com.xiangdian.mall.entity.Product">
+        select id, shop_id, category, product_name, price, stock, sales, cover_img, description, status, create_time, update_time
+        from t_product
+        where status = 1
+        order by sales desc, id asc
+        limit #{limit}
+    </select>
+
+</mapper>

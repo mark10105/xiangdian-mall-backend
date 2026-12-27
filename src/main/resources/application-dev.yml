@@ -1,0 +1,33 @@
+# 实验十：本机演示用配置
+# 本机 3306 上的 MySQL 实例 root 密码未知（属他人环境，未改动），
+# 因此实验十另起一个独立 MySQL 实例（端口 3307，datadir 在临时目录），库名仍为 xd_mall。
+# 启动方式：mvn spring-boot:run -Dspring-boot.run.profiles=dev
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3307/xd_mall?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+
+# Knife4j 增强配置：中文界面，开启调试
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+    enable-footer: false
+    enable-open-api: true
+  production: false
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+logging:
+  level:
+    com.xiangdian.mall: info

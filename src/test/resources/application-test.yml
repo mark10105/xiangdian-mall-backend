@@ -1,0 +1,32 @@
+server:
+  port: 0
+
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # 测试专用库：xd_mall_test，与开发库 xd_mall 完全隔离，每次测试前由 schema-test.sql 重建
+    url: jdbc:mysql://127.0.0.1:3307/xd_mall_test?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+  sql:
+    init:
+      mode: always
+      encoding: UTF-8
+      schema-locations: classpath:sql/schema-test.sql
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    default-property-inclusion: always
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  type-aliases-package: com.xiangdian.mall.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    # 测试时不打印 SQL，保持报告整洁（需要排查时改成 StdOutImpl）
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+
+logging:
+  level:
+    root: WARN
+    com.xiangdian.mall: INFO

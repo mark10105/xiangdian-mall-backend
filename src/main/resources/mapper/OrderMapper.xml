@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xiangdian.mall.mapper.OrderMapper">
+
+    <!-- 订单看板：按状态分组统计笔数与实付金额 -->
+    <select id="statAmountByStatus" resultType="java.util.Map">
+        select status            as status,
+               count(1)          as orderCount,
+               ifnull(sum(pay_amount), 0) as totalAmount
+        from t_order
+        group by status
+        order by status
+    </select>
+
+</mapper>

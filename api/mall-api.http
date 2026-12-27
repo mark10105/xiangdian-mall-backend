@@ -1,0 +1,205 @@
+### =====================================================================
+### 饷店电商系统 —— IDEA HTTP Client 接口测试脚本
+### 用法：在 IntelliJ IDEA 中打开本文件，点击每个请求左侧的 ▶ 逐个执行；
+###      或点击顶部 “Run All” 一次性跑完（需先启动 MallApplication，默认 8080）。
+### 依赖变量：host / userId / productId / orderId 会按顺序执行时自动带出。
+### =====================================================================
+
+@host = http://127.0.0.1:8080
+@json = application/json
+
+### 1. 用户注册（返回 userId，供后续请求使用）
+POST {{host}}/api/users/register
+Content-Type: {{json}}
+
+{
+  "username": "zhaolei",
+  "password": "123456",
+  "nickname": "赵磊",
+  "phone": "13500135005",
+  "email": "zhaolei@xd.com"
+}
+
+> {%
+    client.global.set("userId", response.body.data.id);
+    client.test("注册成功", function() {
+        client.assert(response.body.code === 200, "返回码应为 200");
+        client.assert(response.body.data.password === null, "响应中不得回传密码");
+    });
+%}
+
+### 2. 用户登录（密码 MD5 后比对）
+POST {{host}}/api/users/login
+Content-Type: {{json}}
+
+{
+  "username": "zhangwei",
+  "password": "123456"
+}
+
+### 3. 登录失败（错误密码，期望 code=1004）
+POST {{host}}/api/users/login
+Content-Type: {{json}}
+
+{
+  "username": "zhangwei",
+  "password": "000000"
+}
+
+### 4. 查询用户详情
+GET {{host}}/api/users/1
+
+### 5. 用户分页列表
+GET {{host}}/api/users?pageNum=1&pageSize=5
+
+### 6. 商品分页 + 条件查询（按状态、关键字）
+GET {{host}}/api/products?pageNum=1&pageSize=3&status=1
+
+### 7. 热销商品 Top3（销量倒序）
+GET {{host}}/api/products/hot?limit=3
+
+### 8. 商品详情
+GET {{host}}/api/products/1
+
+### 9. 新增商品（返回 productId）
+POST {{host}}/api/products
+Content-Type: {{json}}
+
+{
+  "shopId": 1,
+  "category": "数码配件",
+  "productName": "65W 氮化镓充电器",
+  "price": 159.00,
+  "stock": 30,
+  "sales": 0,
+  "coverImg": "/img/p7.png",
+  "description": "双口快充，支持 PD/QC",
+  "status": 1
+}
+
+> {%
+    client.global.set("productId", response.body.data.id);
+    client.test("新增成功", function() {
+        client.assert(response.body.code === 200, "返回码应为 200");
+    });
+%}
+
+### 10. 修改商品（部分字段更新）
+PUT {{host}}/api/products/{{productId}}
+Content-Type: {{json}}
+
+{
+  "price": 149.00,
+  "stock": 50
+}
+
+### 11. 商品上下架（0 下架 / 1 上架）
+PUT {{host}}/api/products/{{productId}}/status?status=0
+
+### 12. 逻辑删除商品
+DELETE {{host}}/api/products/{{productId}}
+
+### 13. 加入购物车
+POST {{host}}/api/cart?userId=1&productId=2&quantity=1
+
+### 14. 购物车列表（联表带商品名、单价、库存）
+GET {{host}}/api/cart/1
+
+### 15. 修改购物车数量（查询参数 quantity / checked）
+PUT {{host}}/api/cart/1?quantity=2&checked=1
+
+### 16. 购物车库存不足（商品 5 库存为 0，期望 code=1001）
+POST {{host}}/api/cart?userId=2&productId=5&quantity=1
+
+### 17. 提交订单（多商品 + 优惠券，事务扣库存）
+POST {{host}}/api/orders
+Content-Type: {{json}}
+
+{
+  "userId": 1,
+  "cartItemIds": [1, 2],
+  "userCouponId": 1,
+  "receiverName": "张伟",
+  "receiverPhone": "13800138001",
+  "receiverAddress": "河南省濮阳市华龙区中原路 1 号",
+  "remark": "请不要放代收点"
+}
+
+> {%
+    client.global.set("orderId", response.body.data.order.id);
+    client.global.set("orderNo", response.body.data.order.orderNo);
+    client.test("下单成功", function() {
+        client.assert(response.body.code === 200, "返回码应为 200");
+        client.assert(response.body.data.order.payAmount < response.body.data.order.totalAmount, "优惠券应抵扣");
+    });
+%}
+
+### 18. 订单详情（按订单号聚合明细 / 支付 / 物流）
+GET {{host}}/api/orders/{{orderNo}}
+
+### 19. 我的订单分页
+GET {{host}}/api/orders?userId=1&pageNum=1&pageSize=5
+
+### 20. 支付订单（payType 1-支付宝 2-微信 3-银行卡）
+PUT {{host}}/api/orders/{{orderId}}/pay?payType=1
+
+### 21. 重复支付（状态机校验，期望 code=1002）
+PUT {{host}}/api/orders/{{orderId}}/pay?payType=1
+
+### 22. 发货（写物流单，订单转已发货）
+PUT {{host}}/api/orders/{{orderId}}/ship?company=顺丰速运&trackingNo=SF20261217001
+
+### 23. 确认收货（订单转已完成，商品销量累加）
+PUT {{host}}/api/orders/{{orderId}}/confirm
+
+### 24. 取消订单（回滚库存、退券，仅待支付/已支付可取消）
+PUT {{host}}/api/orders/3/cancel
+
+### 25. 订单状态分组统计（GROUP BY 汇总）
+GET {{host}}/api/orders/stat/summary
+
+### 26. 发表评价（评分 1~5，匿名 0/1；同一订单明细只能评价一次）
+###     orderItemId 取第 17 步新建订单的第 1 条明细（顺序执行时为 9），且订单须已完成
+POST {{host}}/api/reviews
+Content-Type: {{json}}
+
+{
+  "orderItemId": 9,
+  "rating": 5,
+  "content": "降噪很给力，戴着跑步也不掉，值得回购。",
+  "anonymous": 0
+}
+
+### 26b. 用户启用 / 禁用（0 禁用 1 正常）
+PUT {{host}}/api/users/3/status?status=1
+
+### 27. 商品评价列表
+GET {{host}}/api/reviews/product/1
+
+### 28. 评价审核（1 通过 / 2 屏蔽）
+PUT {{host}}/api/reviews/4/audit?status=1
+
+### 29. 优惠券列表
+GET {{host}}/api/coupons
+
+### 30. 领取优惠券
+POST {{host}}/api/coupons/2/receive?userId=4
+
+### 31. 我的优惠券（含未使用 / 已使用 / 已过期）
+GET {{host}}/api/coupons/user/4
+
+### 32. 新增优惠券（管理端）
+POST {{host}}/api/coupons
+Content-Type: {{json}}
+
+{
+  "couponName": "双十二满 200 减 30",
+  "couponType": 1,
+  "thresholdAmount": 200.00,
+  "discountAmount": 30.00,
+  "totalCount": 500,
+  "remainCount": 500,
+  "startTime": "2026-12-12 00:00:00",
+  "endTime": "2026-12-31 23:59:59",
+  "status": 1
+}

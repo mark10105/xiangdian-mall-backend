@@ -1,0 +1,16 @@
+Field	Type	Null	Key	Default	Extra
+id	bigint	NO	PRI	NULL	auto_increment
+order_no	varchar(32)	NO	UNI	NULL	
+user_id	bigint	NO	MUL	NULL	
+shop_id	bigint	YES	MUL	NULL	
+total_amount	decimal(10,2)	NO		0.00	
+discount_amount	decimal(10,2)	NO		0.00	
+pay_amount	decimal(10,2)	NO		0.00	
+status	tinyint	NO		0	
+receiver_name	varchar(50)	NO		NULL	
+receiver_phone	varchar(20)	NO		NULL	
+receiver_address	varchar(255)	NO		NULL	
+remark	varchar(255)	YES		NULL	
+create_time	datetime	NO		CURRENT_TIMESTAMP	DEFAULT_GENERATED
+pay_time	datetime	YES		NULL	
+update_time	datetime	NO		CURRENT_TIMESTAMP	DEFAULT_GENERATED on update CURRENT_TIMESTAMP
