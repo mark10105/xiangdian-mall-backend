@@ -36,7 +36,7 @@ class CouponIntegrationTest extends BaseIntegrationTest {
         JsonNode response = getJson("/api/coupons");
         assertSuccess(response);
         assertEquals(3, response.get("data").size(), "三张种子券都在有效期内");
-        // 按门槛升序：9 折券(50) → 满 100 减 10 → 满 300 减 50
+        // 排序规则：按门槛金额升序，门槛最低的券排最前
         assertEquals("全场 9 折券", response.get("data").get(0).get("couponName").asText());
         assertEquals("满 100 减 10", response.get("data").get(1).get("couponName").asText());
     }
